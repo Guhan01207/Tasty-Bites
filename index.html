@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasty Bites - Food Delivery</title>
+<meta name="claude:search" content="A simple food delivery website with a menu of Indian dishes, an add-to-cart button, a cart with a total price and an order form. It looks like a first project made by a school student learning HTML, CSS and JavaScript. Also called a food ordering page or restaurant website.">
+<style>
+  /* my first css file!! */
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #fff8e7;
+  }
+
+  /* navbar */
+  .navbar {
+    background-color: orange;
+    padding: 15px;
+    color: white;
+    overflow: hidden;
+  }
+  .navbar h2 {
+    float: left;
+    margin: 0;
+  }
+  .navbar a {
+    float: right;
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+  }
+  .navbar a:hover {
+    color: black;
+  }
+
+  /* hero part */
+  .hero {
+    background-color: #ff6347;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+  }
+  .hero h1 {
+    font-size: 40px;
+    margin: 0 0 10px 0;
+  }
+  .hero button {
+    background-color: yellow;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+  }
+  .hero button:hover {
+    background-color: white;
+  }
+
+  h2.title {
+    text-align: center;
+    color: #d2481e;
+    margin-top: 30px;
+  }
+
+  /* food cards */
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px 20px;
+  }
+  .card {
+    background-color: white;
+    border: 2px solid orange;
+    border-radius: 10px;
+    width: 200px;
+    padding: 15px;
+    text-align: center;
+  }
+  .card:hover {
+    box-shadow: 4px 4px 10px gray;
+  }
+  .card .emoji {
+    font-size: 60px;
+  }
+  .card h3 {
+    margin: 5px 0;
+  }
+  .card p {
+    margin: 5px 0;
+    color: green;
+    font-weight: bold;
+  }
+  .card button {
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  /* cart */
+  .cart-box {
+    background-color: white;
+    border: 2px dashed tomato;
+    width: 80%;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 15px;
+  }
+  .cart-box li {
+    margin-bottom: 8px;
+  }
+  .cart-box .total {
+    font-weight: bold;
+    font-size: 18px;
+  }
+  .remove-btn {
+    background-color: red;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-left: 10px;
+  }
+
+  /* order form */
+  .order-form {
+    width: 80%;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 15px;
+    background-color: #ffe4b5;
+    border-radius: 8px;
+  }
+  .order-form input, .order-form textarea {
+    width: 95%;
+    padding: 8px;
+    margin: 5px 0 12px 0;
+  }
+  .order-form button {
+    background-color: tomato;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  #message {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+
+  footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+  }
+
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+  <!-- navbar -->
+  <div class="navbar">
+    <h2>🍔 Tasty Bites</h2>
+    <a href="#contact">Contact</a>
+    <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+    <a href="#menu">Menu</a>
+    <a href="#top">Home</a>
+  </div>
+
+  <!-- hero -->
+  <div class="hero" id="top">
+    <h1>Hungry? We deliver in 30 mins!! 🚀</h1>
+    <p>Best food in your city. Order now and enjoy.</p>
+    <button onclick="goToMenu()">Order Now</button>
+  </div>
+
+  <!-- menu -->
+  <h2 class="title" id="menu">Our Menu</h2>
+  <div class="menu" id="menu-list">
+    <!-- cards javascript la varum -->
+  </div>
+
+  <!-- cart -->
+  <h2 class="title" id="cart">Your Cart 🛒</h2>
+  <div class="cart-box">
+    <ul id="cart-items"></ul>
+    <p id="empty-text">Cart is empty. Add something da!</p>
+    <p class="total">Total: ₹<span id="total">0</span></p>
+  </div>
+
+  <!-- order form -->
+  <h2 class="title" id="contact">Place Order</h2>
+  <div class="order-form">
+    <label>Name:</label>
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <label>Phone:</label>
+    <input type="text" id="phone" placeholder="Enter phone number">
+
+    <label>Address:</label>
+    <textarea id="address" rows="3" placeholder="Enter your address"></textarea>
+
+    <button onclick="placeOrder()">Place Order</button>
+    <p id="message"></p>
+  </div>
+
+  <footer>
+    <p>Made by me 😎 | My first website | © 2026 Tasty Bites</p>
+  </footer>
+
+<script>
+  // food list - array la vechuruken
+  var foods = [
+    { name: "Biryani", price: 180, emoji: "🍛" },
+    { name: "Burger", price: 120, emoji: "🍔" },
+    { name: "Pizza", price: 250, emoji: "🍕" },
+    { name: "Dosa", price: 60, emoji: "🥞" },
+    { name: "Noodles", price: 100, emoji: "🍜" },
+    { name: "French Fries", price: 80, emoji: "🍟" },
+    { name: "Ice Cream", price: 70, emoji: "🍦" },
+    { name: "Cool Drink", price: 40, emoji: "🥤" }
+  ];
+
+  // cart empty ah irukum first
+  var cart = [];
+
+  // menu cards create panrom (for loop use panren)
+  function showMenu() {
+    var menuDiv = document.getElementById("menu-list");
+    var html = "";
+    for (var i = 0; i < foods.length; i++) {
+      html = html +
+        '<div class="card">' +
+        '<div class="emoji">' + foods[i].emoji + '</div>' +
+        '<h3>' + foods[i].name + '</h3>' +
+        '<p>₹' + foods[i].price + '</p>' +
+        '<button onclick="addToCart(' + i + ')">Add to Cart</button>' +
+        '</div>';
+    }
+    menuDiv.innerHTML = html;
+  }
+
+  // cart ku add pannum function
+  function addToCart(index) {
+    cart.push(foods[index]);
+    showCart();
+    document.getElementById("message").innerHTML = "";
+  }
+
+  // cart la irundhu remove
+  function removeItem(index) {
+    cart.splice(index, 1);
+    showCart();
+  }
+
+  // cart ah screen la kaatum
+  function showCart() {
+    var list = document.getElementById("cart-items");
+    var total = 0;
+    var html = "";
+
+    for (var i = 0; i < cart.length; i++) {
+      html = html + "<li>" + cart[i].emoji + " " + cart[i].name + " - ₹" + cart[i].price +
+             '<button class="remove-btn" onclick="removeItem(' + i + ')">X</button></li>';
+      total = total + cart[i].price;
+    }
+
+    list.innerHTML = html;
+    document.getElementById("total").innerHTML = total;
+    document.getElementById("cart-count").innerHTML = cart.length;
+
+    // cart empty ah irundha text kaatu
+    if (cart.length == 0) {
+      document.getElementById("empty-text").style.display = "block";
+    } else {
+      document.getElementById("empty-text").style.display = "none";
+    }
+  }
+
+  // hero button click panna menu ku poga
+  function goToMenu() {
+    document.getElementById("menu").scrollIntoView();
+  }
+
+  // order place pannum function
+  function placeOrder() {
+    var name = document.getElementById("name").value;
+    var phone = document.getElementById("phone").value;
+    var address = document.getElementById("address").value;
+    var msg = document.getElementById("message");
+
+    if (cart.length == 0) {
+      msg.style.color = "red";
+      msg.innerHTML = "First cart la food add pannunga!";
+    } else if (name == "" || phone == "" || address == "") {
+      msg.style.color = "red";
+      msg.innerHTML = "Ella details um fill pannunga!";
+    } else if (phone.length != 10) {
+      msg.style.color = "red";
+      msg.innerHTML = "Phone number 10 digit irukanum!";
+    } else {
+      var total = 0;
+      for (var i = 0; i < cart.length; i++) {
+        total = total + cart[i].price;
+      }
+      msg.style.color = "green";
+      msg.innerHTML = "Thank you " + name + "! 🎉 Your order of ₹" + total + " is placed. Delivery in 30 mins.";
+
+      // order aana apram cart clear
+      cart = [];
+      showCart();
+      document.getElementById("name").value = "";
+      document.getElementById("phone").value = "";
+      document.getElementById("address").value = "";
+    }
+  }
+
+  // page load aana odane menu kaatu
+  showMenu();
+  showCart();
+</script>
+
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
